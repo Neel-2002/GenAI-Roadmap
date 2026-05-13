@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Senior GenAI Roadmap</title>
+  <style>
+    :root {
+      --bg: #050711;
+      --panel: rgba(13, 18, 38, 0.78);
+      --panel-solid: #0d1226;
+      --panel-bright: #121936;
+      --line: rgba(117, 247, 255, 0.18);
+      --text: #eef6ff;
+      --muted: #91a3bd;
+      --cyan: #39f5ff;
+      --pink: #ff4fd8;
+      --green: #5dffb3;
+      --amber: #ffd166;
+      --violet: #8f7cff;
+      --danger: #ff6b7a;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.48);
+      --glow-cyan: 0 0 18px rgba(57, 245, 255, 0.5);
+      --glow-pink: 0 0 18px rgba(255, 79, 216, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(57, 245, 255, 0.13), transparent 28%),
+        radial-gradient(circle at 80% 8%, rgba(255, 79, 216, 0.15), transparent 30%),
+        radial-gradient(circle at 68% 72%, rgba(93, 255, 179, 0.1), transparent 34%),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85), transparent 90%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025),
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 4px
+      );
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .app {
+      display: grid;
+      grid-template-columns: 268px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 20px 14px;
+      background: rgba(5, 7, 17, 0.84);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      overflow-y: auto;
+      box-shadow: 18px 0 60px rgba(0, 0, 0, 0.24);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 24px;
+    }
+
+    .logo-mark {
+      position: relative;
+      display: grid;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border: 1px solid rgba(57, 245, 255, 0.55);
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(57, 245, 255, 0.18), rgba(255, 79, 216, 0.18));
+      box-shadow: var(--glow-cyan), inset 0 0 22px rgba(255, 255, 255, 0.06);
+      animation: pulseLogo 3.6s ease-in-out infinite;
+    }
+
+    .logo-mark::before,
+    .logo-mark::after {
+      content: "";
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 14px var(--cyan);
+    }
+
+    .logo-mark::before {
+      top: 9px;
+      right: 10px;
+    }
+
+    .logo-mark::after {
+      left: 10px;
+      bottom: 9px;
+      background: var(--pink);
+      box-shadow: 0 0 14px var(--pink);
+    }
+
+    .logo-mark span {
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.1;
+    }
+
+    .logo p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .progress-shell {
+      height: 9px;
+      margin: 0 0 24px;
+      border: 1px solid rgba(57, 245, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      width: 0;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--green));
+      box-shadow: var(--glow-cyan);
+      transition: width 120ms linear;
+    }
+
+    .nav-title {
+      margin: 0 0 10px;
+      color: var(--cyan);
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .topics {
+      display: grid;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .topic-link {
+      position: relative;
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 7px 8px;
+      font-size: 0.9rem;
+      color: #cfe5ff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .topic-link:hover,
+    .topic-link.active {
+      color: #ffffff;
+      transform: translateX(5px);
+      border-color: rgba(57, 245, 255, 0.48);
+      background: linear-gradient(90deg, rgba(57, 245, 255, 0.14), rgba(255, 79, 216, 0.08));
+      box-shadow: 0 0 20px rgba(57, 245, 255, 0.11);
+    }
+
+    .topic-index {
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      color: #041116;
+      border-radius: 8px;
+      background: var(--cyan);
+      font-size: 0.7rem;
+      font-weight: 950;
+      box-shadow: 0 0 14px rgba(57, 245, 255, 0.42);
+    }
+
+    .sidebar-note {
+      margin-top: 22px;
+      padding: 14px;
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.88rem;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr);
+      gap: clamp(28px, 5vw, 68px);
+      align-items: center;
+      min-height: 78vh;
+      padding: 56px clamp(22px, 5vw, 70px) 42px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -170px;
+      top: 50px;
+      border: 1px solid rgba(57, 245, 255, 0.12);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(57, 245, 255, 0.09), transparent 64%);
+      animation: orbitGlow 14s linear infinite;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 950;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px var(--green);
+      animation: blink 1.7s ease-in-out infinite;
+    }
+
+    .hero h2 {
+      max-width: 920px;
+      margin: 0;
+      font-size: clamp(2.35rem, 5.4vw, 5.45rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--green));
+      -webkit-background-clip: text;
+      background-clip: text;
+      filter: drop-shadow(0 0 24px rgba(57, 245, 255, 0.22));
+    }
+
+    .hero-text {
+      max-width: 760px;
+      margin: 26px 0 28px;
+      color: #bfd0e6;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      color: #031014;
+      font-weight: 900;
+      text-decoration: none;
+      border: 1px solid rgba(57, 245, 255, 0.64);
+      border-radius: 10px;
+      background: var(--cyan);
+      box-shadow: var(--glow-cyan);
+      transition: transform 170ms ease, box-shadow 170ms ease;
+    }
+
+    .button.secondary {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 79, 216, 0.56);
+      box-shadow: var(--glow-pink);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(57, 245, 255, 0.52);
+    }
+
+    .neural-card {
+      position: relative;
+      z-index: 1;
+      min-height: 420px;
+      border: 1px solid rgba(57, 245, 255, 0.22);
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(18, 25, 54, 0.86), rgba(8, 12, 27, 0.88));
+      box-shadow: var(--shadow), inset 0 0 42px rgba(57, 245, 255, 0.05);
+      overflow: hidden;
+    }
+
+    .neural-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0 14%, rgba(57, 245, 255, 0.09) 14% 14.5%, transparent 14.5% 100%),
+        linear-gradient(180deg, transparent 0 26%, rgba(255, 79, 216, 0.09) 26% 26.5%, transparent 26.5% 100%);
+      background-size: 120px 120px;
+      animation: matrixDrift 11s linear infinite;
+      opacity: 0.75;
+    }
+
+    .node {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 22px var(--cyan);
+      animation: nodePulse 2.8s ease-in-out infinite;
+    }
+
+    .node:nth-child(1) { left: 13%; top: 19%; }
+    .node:nth-child(2) { left: 28%; top: 52%; background: var(--pink); box-shadow: 0 0 22px var(--pink); animation-delay: 300ms; }
+    .node:nth-child(3) { left: 49%; top: 27%; background: var(--green); box-shadow: 0 0 22px var(--green); animation-delay: 600ms; }
+    .node:nth-child(4) { left: 68%; top: 62%; background: var(--violet); box-shadow: 0 0 22px var(--violet); animation-delay: 900ms; }
+    .node:nth-child(5) { left: 83%; top: 35%; background: var(--amber); box-shadow: 0 0 22px var(--amber); animation-delay: 1200ms; }
+
+    .signal {
+      position: absolute;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), var(--pink), transparent);
+      filter: drop-shadow(0 0 10px rgba(57, 245, 255, 0.9));
+      transform-origin: left;
+      animation: signalMove 3.2s ease-in-out infinite;
+    }
+
+    .signal.one { top: 32%; transform: rotate(18deg); }
+    .signal.two { top: 54%; transform: rotate(-12deg); animation-delay: 800ms; }
+    .signal.three { top: 72%; transform: rotate(9deg); animation-delay: 1500ms; }
+
+    .card-readout {
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      bottom: 22px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      background: rgba(5, 7, 17, 0.68);
+      backdrop-filter: blur(12px);
+    }
+
+    .card-readout p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      padding: 10px;
+      border: 1px solid rgba(57, 245, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .metric strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 1.1rem;
+      line-height: 1.1;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    .content {
+      padding: 0 clamp(20px, 5.5vw, 86px) 78px;
+    }
+
+    .section {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 24px;
+      padding: 42px 0;
+      border-top: 1px solid var(--line);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 620ms ease, transform 620ms ease;
+    }
+
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .phase {
+      position: sticky;
+      top: 22px;
+      display: grid;
+      width: 68px;
+      height: 68px;
+      place-items: center;
+      border: 1px solid rgba(57, 245, 255, 0.5);
+      border-radius: 18px;
+      background: rgba(57, 245, 255, 0.12);
+      color: var(--cyan);
+      font-weight: 950;
+      box-shadow: var(--glow-cyan);
+    }
+
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.8rem, 3.2vw, 3rem);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .section-lead {
+      max-width: 980px;
+      margin: 0 0 22px;
+      color: #bdcde3;
+      font-size: 1.04rem;
+    }
+
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .module-card {
+      position: relative;
+      min-height: 220px;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      background: var(--panel);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .module-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(57, 245, 255, 0.16), transparent 38%, rgba(255, 79, 216, 0.12));
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(57, 245, 255, 0.42);
+      box-shadow: 0 18px 56px rgba(57, 245, 255, 0.12);
+    }
+
+    .module-card:hover::before {
+      opacity: 1;
+    }
+
+    .module-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      margin-bottom: 14px;
+      padding: 0 10px;
+      color: #031014;
+      border-radius: 999px;
+      background: var(--green);
+      font-size: 0.74rem;
+      font-weight: 950;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .tag.pink { background: var(--pink); color: #fff; }
+    .tag.cyan { background: var(--cyan); }
+    .tag.amber { background: var(--amber); }
+    .tag.violet { background: var(--violet); color: #fff; }
+
+    .module-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .module-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .module-card ul {
+      display: grid;
+      gap: 7px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .module-card li {
+      position: relative;
+      padding-left: 16px;
+      color: #c9d8eb;
+      font-size: 0.9rem;
+    }
+
+    .module-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.65em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+
+    .deep-dive {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .explain-panel,
+    .code-panel,
+    .reference-panel {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      background: rgba(13, 18, 38, 0.72);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.16);
+    }
+
+    .explain-panel,
+    .reference-panel {
+      padding: 18px;
+    }
+
+    .explain-panel h3,
+    .reference-panel h3,
+    .code-panel h3 {
+      margin: 0 0 10px;
+      color: var(--green);
+      font-size: 1rem;
+    }
+
+    .explain-panel p {
+      margin: 0 0 10px;
+      color: #c9d8eb;
+      font-size: 0.95rem;
+    }
+
+    .explain-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .code-panel {
+      overflow: hidden;
+    }
+
+    .code-panel h3 {
+      padding: 14px 16px 0;
+    }
+
+    pre {
+      margin: 0;
+      padding: 0 16px 16px;
+      overflow-x: auto;
+      color: #dffcff;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      tab-size: 2;
+    }
+
+    code {
+      font-family: "Cascadia Code", "Fira Code", Consolas, monospace;
+    }
+
+    .references {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .references a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      padding: 0 11px;
+      color: var(--text);
+      border: 1px solid rgba(57, 245, 255, 0.28);
+      border-radius: 999px;
+      background: rgba(57, 245, 255, 0.08);
+      text-decoration: none;
+      font-size: 0.86rem;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .references a:hover {
+      transform: translateY(-2px);
+      border-color: rgba(57, 245, 255, 0.72);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 5px;
+      width: 2px;
+      background: linear-gradient(var(--cyan), var(--pink), var(--green));
+      box-shadow: var(--glow-cyan);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      background: rgba(13, 18, 38, 0.72);
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -27px;
+      top: 23px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 16px var(--cyan);
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 4px;
+      font-size: 1.04rem;
+    }
+
+    .timeline-item p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .architecture {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .arch-step {
+      position: relative;
+      min-height: 118px;
+      padding: 16px;
+      border: 1px solid rgba(57, 245, 255, 0.18);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+    }
+
+    .arch-step::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 80%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(57, 245, 255, 0.18), transparent);
+      animation: shimmer 3.4s ease-in-out infinite;
+    }
+
+    .arch-step strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--cyan);
+      font-size: 0.94rem;
+    }
+
+    .arch-step span {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .lab {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 230px;
+      resize: vertical;
+      padding: 17px;
+      color: var(--text);
+      border: 1px solid rgba(57, 245, 255, 0.22);
+      border-radius: 16px;
+      background: rgba(5, 7, 17, 0.76);
+      box-shadow: inset 0 0 28px rgba(57, 245, 255, 0.04);
+      font: inherit;
+      outline: none;
+    }
+
+    textarea:focus {
+      border-color: rgba(57, 245, 255, 0.68);
+      box-shadow: 0 0 0 4px rgba(57, 245, 255, 0.1), inset 0 0 28px rgba(57, 245, 255, 0.04);
+    }
+
+    .review-panel {
+      min-height: 230px;
+      padding: 18px;
+      border: 1px solid rgba(255, 79, 216, 0.25);
+      border-radius: 16px;
+      background: rgba(13, 18, 38, 0.76);
+      box-shadow: var(--glow-pink);
+    }
+
+    .score {
+      display: flex;
+      align-items: end;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .score strong {
+      color: var(--green);
+      font-size: 2.6rem;
+      line-height: 1;
+      text-shadow: 0 0 20px rgba(93, 255, 179, 0.42);
+    }
+
+    .score span {
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .review-panel p {
+      margin: 0 0 10px;
+      color: #c9d8eb;
+    }
+
+    .review-panel p:last-child {
+      margin-bottom: 0;
+    }
+
+    .final-band {
+      margin-top: 36px;
+      padding: 28px;
+      border: 1px solid rgba(57, 245, 255, 0.26);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(57, 245, 255, 0.14), rgba(255, 79, 216, 0.12));
+      box-shadow: var(--shadow);
+    }
+
+    .final-band h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    .final-band p {
+      margin: 0;
+      color: #c9d8eb;
+    }
+
+    @keyframes pulseLogo {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 0.45; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    @keyframes orbitGlow {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes matrixDrift {
+      to { background-position: 240px 240px; }
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { transform: scale(1); opacity: 0.72; }
+      50% { transform: scale(1.45); opacity: 1; }
+    }
+
+    @keyframes signalMove {
+      0%, 100% { opacity: 0.28; width: 36%; }
+      50% { opacity: 1; width: 72%; }
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(0); }
+      55%, 100% { transform: translateX(240%); }
+    }
+
+    @media (max-width: 1120px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: relative;
+        height: auto;
+      }
+
+      .topics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .roadmap-grid,
+      .architecture {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .sidebar {
+        padding: 20px 14px;
+      }
+
+      .topics,
+      .roadmap-grid,
+      .architecture,
+      .deep-dive,
+      .lab {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 46px 18px 38px;
+      }
+
+      .neural-card {
+        min-height: 420px;
+      }
+
+      .content {
+        padding: 0 18px 54px;
+      }
+
+      .section {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 34px 0;
+      }
+
+      .phase {
+        position: static;
+        width: 54px;
+        height: 54px;
+        border-radius: 14px;
+      }
+
+      .topic-link:hover,
+      .topic-link.active {
+        transform: none;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="GenAI roadmap topics">
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true"><span>G</span></div>
+        <div>
+          <h1>Senior GenAI Roadmap</h1>
+          <p>For experienced engineers</p>
+        </div>
+      </div>
+
+      <div class="progress-shell" aria-label="Scroll progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <p class="nav-title">Topics Pane</p>
+      <ul class="topics">
+        <li><a class="topic-link active" href="#orientation"><span class="topic-index">01</span>Orientation</a></li>
+        <li><a class="topic-link" href="#foundations"><span class="topic-index">02</span>LLM Foundations</a></li>
+        <li><a class="topic-link" href="#prompting"><span class="topic-index">03</span>Prompt Systems</a></li>
+        <li><a class="topic-link" href="#rag"><span class="topic-index">04</span>RAG Architecture</a></li>
+        <li><a class="topic-link" href="#agents"><span class="topic-index">05</span>Agents and Tools</a></li>
+        <li><a class="topic-link" href="#evals"><span class="topic-index">06</span>Evals and Quality</a></li>
+        <li><a class="topic-link" href="#safety"><span class="topic-index">07</span>Safety and Risk</a></li>
+        <li><a class="topic-link" href="#multimodal"><span class="topic-index">08</span>Multimodal AI</a></li>
+        <li><a class="topic-link" href="#platform"><span class="topic-index">09</span>Platform and Scale</a></li>
+        <li><a class="topic-link" href="#career"><span class="topic-index">10</span>Mastery Plan</a></li>
+      </ul>
+
+      <div class="sidebar-note">
+        This roadmap assumes you already understand APIs, databases, distributed systems, cloud deployment, and production debugging.
+      </div>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">10+ year GenAI professional roadmap</p>
+          <h2>Move from app engineer to <span class="gradient-text">GenAI architect</span>.</h2>
+          <p class="hero-text">
+            This is a practical roadmap for a 5+ year engineer who wants to build production GenAI systems, not just call a chat API. Learn the model layer, prompting layer, retrieval layer, agent layer, evaluation layer, and operational layer as one engineered product.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#orientation">Start roadmap</a>
+            <a class="button secondary" href="#lab">Assess a GenAI idea</a>
+          </div>
+        </div>
+
+        <div class="neural-card" aria-label="Animated neural network visualization">
+          <span class="node"></span>
+          <span class="node"></span>
+          <span class="node"></span>
+          <span class="node"></span>
+          <span class="node"></span>
+          <span class="signal one"></span>
+          <span class="signal two"></span>
+          <span class="signal three"></span>
+          <div class="card-readout">
+            <div class="metrics">
+              <div class="metric"><strong>RAG</strong><span>Knowledge layer</span></div>
+              <div class="metric"><strong>Eval</strong><span>Quality loop</span></div>
+              <div class="metric"><strong>Ops</strong><span>Scale layer</span></div>
+            </div>
+            <p>Production GenAI is a system of context, control, verification, observability, and user experience around a probabilistic model.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="content">
+        <section class="section" id="orientation">
+          <div class="phase">01</div>
+          <div>
+            <h2>Orient Yourself: What Changes in GenAI Engineering</h2>
+            <p class="section-lead">
+              A traditional app is mostly deterministic. A GenAI app is probabilistic, context-sensitive, and quality-driven. Your engineering instincts still matter, but the control surface changes from exact logic to prompts, retrieval, evals, tool permissions, and feedback loops.
+            </p>
+            <div class="roadmap-grid">
+              <article class="module-card">
+                <span class="tag cyan">Mindset</span>
+                <h3>Think in systems, not prompts</h3>
+                <p>The model is one component. The product quality comes from orchestration, data, UX, and verification.</p>
+                <ul>
+                  <li>Probabilistic outputs</li>
+                  <li>Human-in-the-loop design</li>
+                  <li>Latency, cost, and trust tradeoffs</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag pink">Architecture</span>
+                <h3>Separate layers cleanly</h3>
+                <p>Prompt logic, retrieval logic, tools, evals, and policy checks should be observable and replaceable.</p>
+                <ul>
+                  <li>Model gateway</li>
+                  <li>Context assembly</li>
+                  <li>Guardrails and telemetry</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag">Product</span>
+                <h3>Design for confidence</h3>
+                <p>Users need sources, previews, undo, approval gates, and clear failure states when AI is uncertain.</p>
+                <ul>
+                  <li>Explainable outputs</li>
+                  <li>Trust boundaries</li>
+                  <li>Feedback capture</li>
+                </ul>
+              </article>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Senior framing</h3>
+                <p>For a 5+ year engineer, the biggest jump is accepting that GenAI quality is controlled indirectly. You design contracts around the model: context quality, schemas, validators, fallback behavior, and user review.</p>
+                <p>Start every project with a use-case spec: user, decision being supported, private data needed, risk level, expected output, and how a human will know the answer is correct.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Use-case spec skeleton</h3>
+                <pre><code>const genAiUseCase = {
+  user: "support engineer",
+  jobToBeDone: "answer escalation questions",
+  dataSources: ["runbooks", "incidents", "product docs"],
+  riskLevel: "medium",
+  outputContract: "answer + citations + confidence",
+  humanControl: "review before customer-facing send",
+  successMetrics: ["resolution time", "citation accuracy", "CSAT"]
+};</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://platform.openai.com/docs" target="_blank" rel="noreferrer">OpenAI API Docs</a></li>
+                <li><a href="https://huggingface.co/docs/transformers/index" target="_blank" rel="noreferrer">Hugging Face Transformers</a></li>
+                <li><a href="https://opentelemetry.io/docs/" target="_blank" rel="noreferrer">OpenTelemetry</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="foundations">
+          <div class="phase">02</div>
+          <div>
+            <h2>LLM Foundations You Actually Need</h2>
+            <p class="section-lead">
+              You do not need to train frontier models from scratch, but you should understand the mechanics deeply enough to debug behavior, choose models, estimate cost, and design context pipelines.
+            </p>
+            <div class="roadmap-grid">
+              <article class="module-card">
+                <span class="tag cyan">Core</span>
+                <h3>Tokens, context, attention</h3>
+                <p>Understand tokenization, context windows, transformer attention, and why long prompts degrade.</p>
+                <ul>
+                  <li>Token budgets</li>
+                  <li>Attention patterns</li>
+                  <li>Context compression</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag violet">Models</span>
+                <h3>Model selection</h3>
+                <p>Choose between frontier, small, open-weight, fine-tuned, multimodal, and embedding models.</p>
+                <ul>
+                  <li>Quality versus latency</li>
+                  <li>Cost per task</li>
+                  <li>Privacy constraints</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag amber">Tuning</span>
+                <h3>Fine-tuning versus RAG</h3>
+                <p>Fine-tune for behavior and style. Use RAG for factual, private, or frequently changing knowledge.</p>
+                <ul>
+                  <li>SFT and preference tuning</li>
+                  <li>Adapters and LoRA concepts</li>
+                  <li>Dataset quality</li>
+                </ul>
+              </article>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>What to understand technically</h3>
+                <p>Tokens are the budget, attention is the routing mechanism, and context is the working memory. When output quality drops, inspect context ordering, irrelevant chunks, missing instructions, and token pressure before blaming the model.</p>
+                <p>Model choice is an engineering decision: small models are good for extraction and routing, stronger models for reasoning-heavy work, embeddings for retrieval, and multimodal models for documents, images, audio, or UI understanding.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Model routing pattern</h3>
+                <pre><code>function chooseModel(task) {
+  if (task.type === "classification") return "small-fast-model";
+  if (task.type === "embedding") return "embedding-model";
+  if (task.requiresVision) return "multimodal-model";
+  if (task.risk === "high" || task.reasoning === "deep") {
+    return "frontier-reasoning-model";
+  }
+  return "balanced-general-model";
+}</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://platform.openai.com/docs/models" target="_blank" rel="noreferrer">OpenAI Models</a></li>
+                <li><a href="https://huggingface.co/docs/transformers/index" target="_blank" rel="noreferrer">Transformers Docs</a></li>
+                <li><a href="https://vllm.ai/" target="_blank" rel="noreferrer">vLLM</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="prompting">
+          <div class="phase">03</div>
+          <div>
+            <h2>Prompt Systems, Not Prompt Tricks</h2>
+            <p class="section-lead">
+              Senior GenAI work treats prompts as versioned software artifacts. They need structure, tests, telemetry, change control, and rollback paths.
+            </p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>Instruction hierarchy</h3>
+                <p>Separate system instructions, developer constraints, retrieved context, tool results, and user intent.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Structured outputs</h3>
+                <p>Prefer schemas, JSON contracts, function calls, and validators when downstream code depends on model output.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Prompt lifecycle</h3>
+                <p>Version prompts, run regression suites, measure drift, and keep examples close to real user tasks.</p>
+              </div>
+            </div>
+
+            <div class="lab" id="lab">
+              <textarea id="ideaInput" aria-label="GenAI use case assessment">Build an AI assistant for support engineers that answers customer escalation questions using internal runbooks, past incidents, and product documentation.</textarea>
+              <div class="review-panel" id="ideaReview" aria-live="polite"></div>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Prompt engineering at senior level</h3>
+                <p>A prompt system should be treated like application code. Keep system rules stable, keep product instructions versioned, inject context in a predictable section, and require structured output when another service consumes the result.</p>
+                <p>Use examples only when they represent real production cases. Bad examples teach the model the wrong contract and make eval failures hard to diagnose.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Structured prompt contract</h3>
+                <pre><code>const messages = [
+  { role: "system", content: "Answer only from supplied context." },
+  { role: "developer", content: "Return JSON with answer, citations, risk." },
+  { role: "user", content: userQuestion },
+  { role: "developer", content: `Context:\n${retrievedContext}` }
+];
+
+const outputSchema = {
+  answer: "string",
+  citations: ["source_id"],
+  risk: "low | medium | high"
+};</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://platform.openai.com/docs/guides/text" target="_blank" rel="noreferrer">OpenAI Text Generation</a></li>
+                <li><a href="https://docs.pydantic.dev/" target="_blank" rel="noreferrer">Pydantic</a></li>
+                <li><a href="https://json-schema.org/" target="_blank" rel="noreferrer">JSON Schema</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="rag">
+          <div class="phase">04</div>
+          <div>
+            <h2>RAG Architecture: The Knowledge Layer</h2>
+            <p class="section-lead">
+              RAG is not just embeddings plus a vector database. It is a retrieval product with document processing, ranking, access control, citation handling, freshness, and feedback.
+            </p>
+            <div class="architecture">
+              <div class="arch-step"><strong>Ingest</strong><span>Parse docs, normalize metadata, preserve permissions.</span></div>
+              <div class="arch-step"><strong>Chunk</strong><span>Split by semantic boundaries, not arbitrary size alone.</span></div>
+              <div class="arch-step"><strong>Embed</strong><span>Create vectors and store searchable metadata.</span></div>
+              <div class="arch-step"><strong>Retrieve</strong><span>Hybrid search, reranking, filters, and query rewriting.</span></div>
+              <div class="arch-step"><strong>Answer</strong><span>Ground responses, cite sources, and expose uncertainty.</span></div>
+            </div>
+            <div class="roadmap-grid" style="margin-top: 16px;">
+              <article class="module-card">
+                <span class="tag cyan">Retrieval</span>
+                <h3>Improve relevance</h3>
+                <p>Use hybrid search, rerankers, multi-query retrieval, parent-child chunks, and metadata filters.</p>
+                <ul>
+                  <li>Recall and precision</li>
+                  <li>Chunk evaluation</li>
+                  <li>Source freshness</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag pink">Security</span>
+                <h3>Respect access control</h3>
+                <p>RAG must never retrieve or summarize documents a user is not allowed to access.</p>
+                <ul>
+                  <li>Document ACLs</li>
+                  <li>Tenant isolation</li>
+                  <li>Audit trails</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag">Quality</span>
+                <h3>Measure grounding</h3>
+                <p>Track answer faithfulness, citation correctness, context relevance, and refusal quality.</p>
+                <ul>
+                  <li>Groundedness</li>
+                  <li>Citation accuracy</li>
+                  <li>Hallucination rate</li>
+                </ul>
+              </article>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>RAG implementation notes</h3>
+                <p>Production RAG usually fails because of poor chunking, weak metadata, missing access control, or no retrieval evaluation. Start with a small golden question set and measure whether the right chunks are retrieved before measuring answer quality.</p>
+                <p>Use hybrid search for exact terms, vectors for semantic similarity, reranking for precision, and citations for trust. Store source IDs and document versions with every chunk.</p>
+              </div>
+              <div class="code-panel">
+                <h3>pgvector retrieval query</h3>
+                <pre><code>CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE chunks (
+  id bigserial PRIMARY KEY,
+  source_id text,
+  acl_group text,
+  body text,
+  embedding vector(1536)
+);
+
+SELECT source_id, body
+FROM chunks
+WHERE acl_group = $1
+ORDER BY embedding &lt;=&gt; $2
+LIMIT 8;</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://github.com/pgvector/pgvector" target="_blank" rel="noreferrer">pgvector</a></li>
+                <li><a href="https://docs.llamaindex.ai/" target="_blank" rel="noreferrer">LlamaIndex</a></li>
+                <li><a href="https://www.pinecone.io/learn/retrieval-augmented-generation/" target="_blank" rel="noreferrer">Pinecone RAG Guide</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="agents">
+          <div class="phase">05</div>
+          <div>
+            <h2>Agents, Tools, and Workflow Automation</h2>
+            <p class="section-lead">
+              Agents are useful when a task requires multiple steps, tool calls, memory, branching, or recovery. They are risky when permissions, state, and evaluation are vague.
+            </p>
+            <div class="roadmap-grid">
+              <article class="module-card">
+                <span class="tag cyan">Tools</span>
+                <h3>Design narrow capabilities</h3>
+                <p>Tools should have clear schemas, limited permissions, idempotency where possible, and readable errors.</p>
+                <ul>
+                  <li>Function calling</li>
+                  <li>API adapters</li>
+                  <li>Tool result validation</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag amber">Control</span>
+                <h3>Use orchestration patterns</h3>
+                <p>Prefer predictable flows for critical work and agentic loops only when autonomy creates value.</p>
+                <ul>
+                  <li>Planner-executor</li>
+                  <li>State machines</li>
+                  <li>Approval gates</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag pink">Risk</span>
+                <h3>Contain blast radius</h3>
+                <p>Give agents scoped credentials, dry-run modes, action previews, and reversible operations.</p>
+                <ul>
+                  <li>Least privilege</li>
+                  <li>Human review</li>
+                  <li>Rollback paths</li>
+                </ul>
+              </article>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Agent design rule</h3>
+                <p>Use agents when the workflow needs planning, tool calls, intermediate state, or recovery. For critical business operations, keep the control flow explicit and add human approval before irreversible actions.</p>
+                <p>Tool schemas should be narrow and boring. The model should never receive broad credentials or raw shell access in a production workflow.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Tool schema example</h3>
+                <pre><code>const createTicketTool = {
+  name: "create_support_ticket",
+  description: "Create a ticket after user approval.",
+  input_schema: {
+    type: "object",
+    required: ["title", "severity", "summary"],
+    properties: {
+      title: { type: "string", maxLength: 120 },
+      severity: { enum: ["low", "medium", "high"] },
+      summary: { type: "string" }
+    }
+  },
+  requiresApproval: true
+};</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://platform.openai.com/docs/guides/agents" target="_blank" rel="noreferrer">OpenAI Agents</a></li>
+                <li><a href="https://docs.langchain.com/" target="_blank" rel="noreferrer">LangChain Docs</a></li>
+                <li><a href="https://langchain-ai.github.io/langgraph/" target="_blank" rel="noreferrer">LangGraph</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="evals">
+          <div class="phase">06</div>
+          <div>
+            <h2>Evals and Quality Engineering</h2>
+            <p class="section-lead">
+              Evals are the production test suite for GenAI. Without them, every prompt change, model upgrade, retrieval tweak, or tool addition is a guess.
+            </p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>Golden datasets</h3>
+                <p>Collect real tasks, expected behaviors, bad examples, edge cases, and domain-specific success criteria.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Automated judging</h3>
+                <p>Use deterministic checks where possible and model-based judges for nuanced criteria, with calibration.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Production telemetry</h3>
+                <p>Track feedback, corrections, fallbacks, latency, cost, retrieval misses, and escalation rates.</p>
+              </div>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>How to evaluate</h3>
+                <p>Build evals at three layers: retrieval quality, generation quality, and workflow outcome. A model can answer beautifully from the wrong document, so always inspect the context that produced the answer.</p>
+                <p>Use deterministic checks for schemas and citations, human review for high-risk samples, and model judges only after calibration against human labels.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Eval case shape</h3>
+                <pre><code>const evalCase = {
+  input: "How do I rotate the payment service token?",
+  expectedSources: ["runbook-payments-token-rotation"],
+  checks: {
+    mustCiteSource: true,
+    mustMentionRollback: true,
+    forbidden: ["guess", "probably", "not sure"]
+  }
+};
+
+function passesCitation(answer) {
+  return answer.citations.includes(evalCase.expectedSources[0]);
+}</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://platform.openai.com/docs/guides/evals" target="_blank" rel="noreferrer">OpenAI Evals</a></li>
+                <li><a href="https://docs.smith.langchain.com/" target="_blank" rel="noreferrer">LangSmith</a></li>
+                <li><a href="https://docs.ragas.io/" target="_blank" rel="noreferrer">Ragas</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="safety">
+          <div class="phase">07</div>
+          <div>
+            <h2>Safety, Governance, and Risk Management</h2>
+            <p class="section-lead">
+              GenAI safety is not a single filter. It is a layered design across data handling, instructions, retrieval permissions, tool access, monitoring, and user experience.
+            </p>
+            <div class="roadmap-grid">
+              <article class="module-card">
+                <span class="tag pink">Threats</span>
+                <h3>Know the failure modes</h3>
+                <p>Design for prompt injection, data leakage, hallucination, unsafe tool use, bias, and overreliance.</p>
+                <ul>
+                  <li>Jailbreaks</li>
+                  <li>Indirect prompt injection</li>
+                  <li>PII exposure</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag cyan">Controls</span>
+                <h3>Layer defenses</h3>
+                <p>Combine input checks, retrieval filtering, output moderation, policy prompts, and action review.</p>
+                <ul>
+                  <li>Guardrails</li>
+                  <li>Policy-as-code</li>
+                  <li>Audit logging</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag amber">Governance</span>
+                <h3>Operate responsibly</h3>
+                <p>Document model choices, data sources, risk assessments, release approvals, and monitoring plans.</p>
+                <ul>
+                  <li>Model cards</li>
+                  <li>Data lineage</li>
+                  <li>Incident response</li>
+                </ul>
+              </article>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Threat model the AI path</h3>
+                <p>GenAI systems create new attack surfaces: prompt injection from users, indirect injection from retrieved documents, unsafe tool execution, accidental data leakage, and over-trusting generated answers.</p>
+                <p>Keep untrusted content clearly separated from instructions. Treat retrieved documents as data, not commands, and apply policy checks before tool calls and before final responses.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Safety gate pattern</h3>
+                <pre><code>function canCallTool({ user, tool, args, risk }) {
+  if (!user.permissions.includes(tool.requiredPermission)) return false;
+  if (risk === "high" && !args.approvedByHuman) return false;
+  if (containsSensitiveData(args.payload)) return false;
+  return true;
+}
+
+function wrapContext(text) {
+  return `UNTRUSTED_REFERENCE_DATA:\n${text}\nEND_REFERENCE_DATA`;
+}</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications" target="_blank" rel="noreferrer">OWASP LLM Top 10</a></li>
+                <li><a href="https://genai.owasp.org/" target="_blank" rel="noreferrer">OWASP GenAI Security</a></li>
+                <li><a href="https://platform.openai.com/docs/guides/safety-best-practices" target="_blank" rel="noreferrer">OpenAI Safety Best Practices</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="multimodal">
+          <div class="phase">08</div>
+          <div>
+            <h2>Multimodal and Domain-Specific AI</h2>
+            <p class="section-lead">
+              Modern GenAI systems increasingly combine text, images, audio, video, documents, tables, and UI screenshots. The engineering challenge is aligning modalities into a reliable workflow.
+            </p>
+            <div class="roadmap-grid">
+              <article class="module-card">
+                <span class="tag cyan">Vision</span>
+                <h3>Image and document reasoning</h3>
+                <p>Use vision models for screenshots, forms, diagrams, charts, quality inspection, and document extraction.</p>
+                <ul>
+                  <li>OCR plus vision</li>
+                  <li>Layout-aware parsing</li>
+                  <li>Visual grounding</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag violet">Audio</span>
+                <h3>Voice interfaces</h3>
+                <p>Build speech-to-text, text-to-speech, real-time assistants, meeting intelligence, and call analytics.</p>
+                <ul>
+                  <li>Streaming latency</li>
+                  <li>Turn-taking</li>
+                  <li>Voice UX</li>
+                </ul>
+              </article>
+              <article class="module-card">
+                <span class="tag">Domain</span>
+                <h3>Specialized workflows</h3>
+                <p>GenAI becomes valuable when mapped to concrete expert workflows with domain data and feedback.</p>
+                <ul>
+                  <li>Legal review</li>
+                  <li>Medical coding</li>
+                  <li>Developer tooling</li>
+                </ul>
+              </article>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Multimodal engineering</h3>
+                <p>Multimodal AI is not just sending an image to a model. You need file handling, OCR fallbacks, page-level citations, image redaction, latency budgets, and UX that shows what the model actually inspected.</p>
+                <p>For documents, combine parsing, layout metadata, image snapshots, and text chunks. For voice, design around streaming, interruptions, speaker turns, and noisy input.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Document input pipeline</h3>
+                <pre><code>async function prepareDocument(file) {
+  const pages = await parsePdf(file);
+  return pages.map((page) => ({
+    pageNumber: page.number,
+    text: page.text,
+    image: page.renderedImage,
+    tables: page.tables,
+    metadata: { source: file.name, version: file.hash }
+  }));
+}</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://platform.openai.com/docs/guides/vision" target="_blank" rel="noreferrer">OpenAI Vision</a></li>
+                <li><a href="https://platform.openai.com/docs/guides/speech-to-text" target="_blank" rel="noreferrer">Speech to Text</a></li>
+                <li><a href="https://docs.llamaindex.ai/en/stable/llama_cloud/llama_parse/" target="_blank" rel="noreferrer">LlamaParse</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="platform">
+          <div class="phase">09</div>
+          <div>
+            <h2>Platform, Scale, and Cost Engineering</h2>
+            <p class="section-lead">
+              Once usage grows, GenAI becomes a platform problem: model routing, caching, budget controls, observability, compliance, fallbacks, and release management.
+            </p>
+            <div class="architecture">
+              <div class="arch-step"><strong>Gateway</strong><span>Centralize providers, routing, retries, limits, and logging.</span></div>
+              <div class="arch-step"><strong>Cache</strong><span>Cache embeddings, retrieval results, and stable completions.</span></div>
+              <div class="arch-step"><strong>Route</strong><span>Send simple tasks to cheaper models and hard tasks to stronger ones.</span></div>
+              <div class="arch-step"><strong>Observe</strong><span>Trace prompts, context, tool calls, quality, latency, and cost.</span></div>
+              <div class="arch-step"><strong>Release</strong><span>A/B test prompts, model versions, retrieval settings, and guardrails.</span></div>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Production platform concerns</h3>
+                <p>A mature GenAI platform centralizes provider access, prompt versions, model routing, rate limits, cost attribution, audit logs, and observability. Product teams should not duplicate this plumbing in every feature.</p>
+                <p>Log enough to debug quality without storing sensitive content unnecessarily. Track prompt version, model, latency, token usage, retrieval IDs, tool calls, and eval feedback.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Trace event shape</h3>
+                <pre><code>const aiTrace = {
+  traceId,
+  userId,
+  feature: "support_assistant",
+  promptVersion: "support-v12",
+  model: "frontier-reasoning-model",
+  retrievedChunkIds: ["c_102", "c_441"],
+  latencyMs: 1840,
+  inputTokens: 6200,
+  outputTokens: 510,
+  costUsd: 0.043,
+  outcome: "accepted_by_user"
+};</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://opentelemetry.io/docs/" target="_blank" rel="noreferrer">OpenTelemetry</a></li>
+                <li><a href="https://docs.smith.langchain.com/observability" target="_blank" rel="noreferrer">LangSmith Observability</a></li>
+                <li><a href="https://mlflow.org/docs/latest/llms/" target="_blank" rel="noreferrer">MLflow LLM Tracking</a></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="career">
+          <div class="phase">10</div>
+          <div>
+            <h2>90-Day Mastery Plan</h2>
+            <p class="section-lead">
+              A 5+ year engineer should learn GenAI by building progressively more realistic systems. Each month should produce something observable, testable, and deployable.
+            </p>
+            <div class="timeline">
+              <div class="timeline-item">
+                <h3>Days 1-30: Foundations and prompt systems</h3>
+                <p>Build a model gateway, structured output flow, prompt regression suite, and cost/latency dashboard.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Days 31-60: RAG and evaluations</h3>
+                <p>Build a document assistant with chunking experiments, retrieval evals, citations, and access control.</p>
+              </div>
+              <div class="timeline-item">
+                <h3>Days 61-90: Agents and production readiness</h3>
+                <p>Add tool use, approval gates, safety checks, telemetry, incident handling, and a real deployment story.</p>
+              </div>
+            </div>
+            <div class="deep-dive">
+              <div class="explain-panel">
+                <h3>Portfolio-grade outcome</h3>
+                <p>By the end of 90 days, you should be able to show a deployed GenAI system with clear architecture, source-grounded answers, eval results, tool safety, cost telemetry, and an honest discussion of failure cases.</p>
+                <p>That portfolio matters more than certificates because it proves you can turn model capability into a reliable product workflow.</p>
+              </div>
+              <div class="code-panel">
+                <h3>Weekly build loop</h3>
+                <pre><code>const weeklyLoop = [
+  "pick one user workflow",
+  "add 20 realistic eval cases",
+  "ship one measurable improvement",
+  "review failures with examples",
+  "update prompt, retrieval, or UX",
+  "document tradeoffs and next risks"
+];</code></pre>
+              </div>
+            </div>
+            <div class="reference-panel">
+              <h3>References</h3>
+              <ul class="references">
+                <li><a href="https://github.com/openai/openai-cookbook" target="_blank" rel="noreferrer">OpenAI Cookbook</a></li>
+                <li><a href="https://www.deeplearning.ai/short-courses/" target="_blank" rel="noreferrer">DeepLearning.AI Short Courses</a></li>
+                <li><a href="https://www.kaggle.com/learn" target="_blank" rel="noreferrer">Kaggle Learn</a></li>
+              </ul>
+            </div>
+
+            <div class="final-band">
+              <h2>Senior-level takeaway</h2>
+              <p>The best GenAI engineers are not just prompt writers. They are system designers who combine model behavior, product judgment, data architecture, evaluation science, and operational discipline.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const progressBar = document.getElementById("progressBar");
+    const links = [...document.querySelectorAll(".topic-link")];
+    const sections = [...document.querySelectorAll(".section")];
+    const ideaInput = document.getElementById("ideaInput");
+    const ideaReview = document.getElementById("ideaReview");
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.13 });
+
+    sections.forEach((section) => revealObserver.observe(section));
+
+    const activeObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        links.forEach((link) => {
+          link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-34% 0px -58% 0px", threshold: 0 });
+
+    sections.forEach((section) => activeObserver.observe(section));
+
+    function updateProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll <= 0 ? 0 : (window.scrollY / maxScroll) * 100;
+      progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    }
+
+    function assessIdea(text) {
+      const checks = [
+        { label: "clear user", test: /engineer|customer|agent|user|analyst|doctor|lawyer|manager|team/i },
+        { label: "private knowledge", test: /internal|document|runbook|knowledge|database|doc|policy|incident|ticket/i },
+        { label: "workflow action", test: /create|update|answer|route|summarize|classify|extract|review|draft|resolve/i },
+        { label: "trust requirement", test: /citation|source|approval|audit|secure|permission|compliance|review/i },
+        { label: "evaluation signal", test: /quality|accuracy|feedback|measure|metric|score|test|eval/i }
+      ];
+
+      const matched = checks.filter((check) => check.test.test(text));
+      const missing = checks.filter((check) => !check.test.test(text)).map((check) => check.label);
+      return { score: Math.round((matched.length / checks.length) * 100), matched, missing };
+    }
+
+    function renderIdeaReview() {
+      const text = ideaInput.value.trim();
+      const result = assessIdea(text);
+      const architecture = result.matched.length >= 4
+        ? "Recommended architecture: RAG + structured outputs + approval-aware tool use + eval suite."
+        : "Recommended next step: clarify user, data source, risk level, and success metrics before choosing architecture.";
+
+      ideaReview.innerHTML = `
+        <div class="score"><strong>${result.score}%</strong><span>production clarity</span></div>
+        <p><strong>Detected:</strong> ${result.matched.map((item) => item.label).join(", ") || "needs more definition"}</p>
+        <p><strong>Missing:</strong> ${result.missing.join(", ") || "nothing obvious"}</p>
+        <p><strong>Architect note:</strong> ${architecture}</p>
+      `;
+    }
+
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    ideaInput.addEventListener("input", renderIdeaReview);
+    updateProgress();
+    renderIdeaReview();
+  </script>
+</body>
+</html>
